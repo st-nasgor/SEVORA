@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 // Gaya "CountUp" ala React Bits: angka naik saat masuk layar.
 export default function CountUp({ to, decimals = 0, suffix = '', className }) {
   const ref = useRef(null)
-  const show = (v) => v.toFixed(decimals).replace('.', ',') + suffix
+  const show = (v) => v.toFixed(decimals) + suffix
   useGSAP(
     () => {
       const o = { v: 0 }

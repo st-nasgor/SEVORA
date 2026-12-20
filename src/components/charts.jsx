@@ -34,7 +34,7 @@ export function BarChart({ data, active, onSelect, max = 25 }) {
 
   return (
     <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
-      aria-label="Diagram batang diameter zona hambat setiap kelompok perlakuan">
+      aria-label="Bar chart of inhibition zone diameters for each treatment group">
       {[0, 5, 10, 15, 20, 25].map((t) => {
         const thr = t === 10 || t === 15 || t === 20
         return (
@@ -71,7 +71,7 @@ export function BarChart({ data, active, onSelect, max = 25 }) {
       })}
       {data.map((d, i) => (
         <rect key={d.id} x={L + slot * i} y={T} width={slot} height={ph + B} fill="transparent"
-          className="cursor-pointer" tabIndex={0} role="button" aria-label={`Lihat detail ${d.id}`}
+          className="cursor-pointer" tabIndex={0} role="button" aria-label={`Show details for ${d.id}`}
           onClick={() => onSelect(i)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelect(i)} />
       ))}
     </svg>
@@ -102,7 +102,7 @@ export function DoseChart({ points, refLine, refLabel, max = 25 }) {
 
   return (
     <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
-      aria-label="Diagram garis hubungan kadar ekstrak dan zona hambat">
+      aria-label="Line chart of extract concentration versus inhibition zone">
       {[0, 5, 10, 15, 20, 25].map((t) => (
         <g key={t}>
           <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={GRID} />

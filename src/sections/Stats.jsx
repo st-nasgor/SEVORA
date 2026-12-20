@@ -7,7 +7,7 @@ export default function Stats() {
   return (
     <section className="bg-skin px-6 py-16 text-paper">
       <div className="mx-auto max-w-3xl">
-        <MaskLines lines={['Hasilnya bisa', 'diukur.']} className="font-display text-4xl font-bold leading-tight" />
+        <MaskLines lines={['The results', 'in numbers.']} className="font-display text-4xl font-bold leading-tight" />
         <Skew max={2} className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10">
           {stats.map((s) => (
             <div key={s.label}>

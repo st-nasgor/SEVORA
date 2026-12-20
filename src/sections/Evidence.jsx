@@ -56,15 +56,15 @@ export default function Evidence() {
 
   return (
     <section id="bukti" ref={root} className="mx-auto max-w-3xl space-y-5 px-6 pb-20 pt-6">
-      <MaskLines lines={['Buktinya', 'di laboratorium.']} className="font-display text-4xl font-bold leading-tight" />
-      <p className="max-w-md text-ink/75">Setiap perlakuan diuji tiga kali. Ketuk batang pada diagram untuk melihat angka lengkapnya.</p>
+      <MaskLines lines={['What the lab', 'found.']} className="font-display text-4xl font-bold leading-tight" />
+      <p className="max-w-md text-ink/75">Each treatment was tested three times. Tap a bar in the chart to see the full numbers.</p>
 
       <Card
-        title="Makin banyak ekstrak, makin besar zona hambat"
-        takeaway={`Formulasi F3 mencapai 18,53 mm, sekitar ${pctOfCommercial}% dari sabun komersial (21,80 mm). Titik kecil adalah tiga ulangan, garis vertikal adalah simpangan baku.`}
+        title="More extract, larger inhibition zone"
+        takeaway={`Formulation F3 reaches 18.53 mm, about ${pctOfCommercial}% of the commercial soap (21.80 mm). Small dots mark the three replicates; vertical lines show standard deviation.`}
       >
         <BarChart data={results} active={active} onSelect={setActive} />
-        <p className="mt-1 text-xs text-ink/55">Garis putus-putus: batas kategori 10, 15, dan 20 mm (Greenwood, 1995).</p>
+        <p className="mt-1 text-xs text-ink/55">Dashed lines mark the category thresholds at 10, 15, and 20 mm (Greenwood, 1995).</p>
 
         <div ref={detail} className="mt-4 rounded-2xl bg-paper p-4">
           <div className="flex items-start justify-between gap-3">
@@ -75,29 +75,29 @@ export default function Evidence() {
             <span className="rounded-full bg-flesh px-3 py-1 text-xs font-semibold text-skin">{r.category}</span>
           </div>
           <p className="mt-3 text-sm">
-            Ulangan: <b>{r.reps.map((v) => fmt(v)).join(', ')}</b> mm. Rata-rata <b>{fmt(r.zone)} ± {fmt(r.sd)}</b> mm.
+            Replicates: <b>{r.reps.map((v) => fmt(v)).join(', ')}</b> mm. Mean <b>{fmt(r.zone)} ± {fmt(r.sd)}</b> mm.
           </p>
           {r.phys && (
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-mist pt-3 text-sm">
               <div><dt className="text-xs text-ink/55">pH</dt><dd className="font-medium">{r.phys.ph}</dd></div>
-              <div><dt className="text-xs text-ink/55">Stabilitas busa (%)</dt><dd className="font-medium">{r.phys.foam}</dd></div>
-              <div><dt className="text-xs text-ink/55">Aroma</dt><dd className="font-medium">{r.phys.aroma}</dd></div>
-              <div><dt className="text-xs text-ink/55">Tekstur</dt><dd className="font-medium">{r.phys.texture}</dd></div>
+              <div><dt className="text-xs text-ink/55">Foam stability (%)</dt><dd className="font-medium">{r.phys.foam}</dd></div>
+              <div><dt className="text-xs text-ink/55">Scent</dt><dd className="font-medium">{r.phys.aroma}</dd></div>
+              <div><dt className="text-xs text-ink/55">Texture</dt><dd className="font-medium">{r.phys.texture}</dd></div>
             </dl>
           )}
         </div>
       </Card>
 
       <Card
-        title="Hubungannya hampir lurus"
-        takeaway={`Pada empat kadar yang diuji, setiap tambahan 1% ekstrak menambah zona hambat sekitar ${fmt(reg.slope)} mm (R² = ${fmt(reg.r2, 3)}). Garis putus-putus menunjukkan sabun komersial.`}
+        title="The trend is nearly linear"
+        takeaway={`Across the four concentrations tested, each 1% of added extract increases the inhibition zone by about ${fmt(reg.slope)} mm (R² = ${fmt(reg.r2, 3)}). The dashed line marks the commercial soap.`}
       >
-        <DoseChart points={dose} refLine={results[5].zone} refLabel="Sabun komersial 21,80" />
+        <DoseChart points={dose} refLine={results[5].zone} refLabel="Commercial soap 21.80" />
       </Card>
 
       <Card
-        title="Makin banyak ekstrak, makin gelap warnanya"
-        takeaway="Pigmen fenolik dan tanin teroksidasi memberi warna cokelat pada sabun."
+        title="More extract, darker color"
+        takeaway="Oxidized phenolic pigments and tannins give the soap its brown color."
       >
         <div className="grid grid-cols-4 gap-2">
           {physical.map((p) => (
@@ -111,16 +111,16 @@ export default function Evidence() {
       </Card>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Card title="pH tetap di rentang SNI" takeaway="Semua formulasi berada dalam 8,0 sampai 11,0. pH turun sedikit seiring penambahan ekstrak.">
+        <Card title="pH stays within the SNI range" takeaway="Every formulation falls between 8.0 and 11.0. pH drops slightly as extract increases.">
           <PhysChart
             data={physical.map((p) => ({ id: p.id, v: p.ph, sd: p.phSd }))}
-            yMin={7} yMax={12} ticks={[7, 8, 9, 10, 11, 12]} band={[8, 11]} refLabel="Rentang SNI 8,0 sampai 11,0"
+            yMin={7} yMax={12} ticks={[7, 8, 9, 10, 11, 12]} band={[8, 11]} refLabel="SNI range 8.0 to 11.0"
           />
         </Card>
-        <Card title="Busa menurun, tetap aman" takeaway="Dari 84,5% ke 76,0%, masih jauh di atas batas minimum 60%.">
+        <Card title="Foam drops, stays above the limit" takeaway="From 84.5% to 76.0%, still well above the 60% minimum.">
           <PhysChart
             data={physical.map((p) => ({ id: p.id, v: p.foam, sd: p.foamSd }))}
-            yMin={50} yMax={100} ticks={[50, 60, 70, 80, 90, 100]} line={60} refLabel="Minimum SNI 60%" decimals={1}
+            yMin={50} yMax={100} ticks={[50, 60, 70, 80, 90, 100]} line={60} refLabel="SNI minimum 60%" decimals={1}
           />
         </Card>
       </div>

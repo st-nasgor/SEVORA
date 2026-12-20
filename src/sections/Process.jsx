@@ -30,7 +30,7 @@ export default function Process() {
   return (
     <section ref={root} className="flex h-svh flex-col justify-center overflow-hidden bg-paper">
       <div className="mx-auto w-full max-w-3xl px-6">
-        <MaskLines lines={['Dari biji ke sabun', 'dalam empat langkah.']} className="font-display text-4xl font-bold leading-tight" />
+        <MaskLines lines={['From seed to soap', 'in four steps.']} className="font-display text-4xl font-bold leading-tight" />
       </div>
 
       <div ref={track} className="mt-8 flex w-max gap-4 px-6">

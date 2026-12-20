@@ -5,7 +5,7 @@ import { mechanisms } from '@/data/content'
 export default function Mechanism() {
   return (
     <section className="mx-auto max-w-3xl px-6 pb-20">
-      <MaskLines lines={['Bagaimana ekstrak', 'melawan bakteri?']} className="font-display text-4xl font-bold leading-tight" />
+      <MaskLines lines={['How does the extract', 'fight bacteria?']} className="font-display text-4xl font-bold leading-tight" />
       <Accordion type="single" collapsible defaultValue="Flavonoid" className="mt-6">
         {mechanisms.map((m) => (
           <AccordionItem key={m.title} value={m.title}>

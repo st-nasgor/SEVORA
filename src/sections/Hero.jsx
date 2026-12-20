@@ -8,9 +8,9 @@ import { scrollToEl } from '@/lib/scroll'
 gsap.registerPlugin(ScrollTrigger)
 
 const chips = [
-  { big: '18,53 mm', small: 'zona hambat F3', cls: 'self-start rotate-[-3deg]' },
-  { big: 'Lolos SNI', small: 'sabun mandi padat', cls: 'self-end rotate-[2deg]' },
-  { big: 'Cold process', small: 'tanpa panas lama', cls: 'self-start rotate-[-1deg]' },
+  { big: '18.53 mm', small: 'F3 inhibition zone', cls: 'self-start rotate-[-3deg]' },
+  { big: 'Meets SNI', small: 'solid bath soap', cls: 'self-end rotate-[2deg]' },
+  { big: 'Cold process', small: 'no prolonged heat', cls: 'self-start rotate-[-1deg]' },
 ]
 
 export default function Hero() {
@@ -44,20 +44,20 @@ export default function Hero() {
             as="h1"
             onScroll={false}
             delay={0.25}
-            lines={['Biji alpukat', 'yang kamu buang', 'bisa melawan', 'bakteri.']}
+            lines={['Avocado seeds', 'you throw away', 'can fight', 'bacteria.']}
             className="font-display text-[clamp(2.3rem,10.5vw,5.5rem)] font-bold leading-[1.02] tracking-tight"
           />
           <p data-fade className="mt-6 max-w-md text-lg leading-relaxed text-ink/75">
-            Kami mengubah limbah biji alpukat menjadi sabun antiseptik, lalu mengujinya langsung pada bakteri penyebab bisul dan jerawat.
+            We turn avocado seed waste into antiseptic soap and test it directly on the bacteria behind boils and acne.
           </p>
           <div data-fade className="mt-7 flex flex-wrap gap-3">
             <button onClick={() => scrollToEl('#bukti')}
               className="rounded-full bg-skin px-6 py-3.5 font-semibold text-paper transition-transform active:scale-95">
-              Lihat buktinya
+              See the evidence
             </button>
             <a href="/FULL_PAPER.pdf" download
               className="rounded-full border border-skin/30 px-6 py-3.5 font-semibold text-skin transition-transform active:scale-95">
-              Unduh makalah
+              Download the paper
             </a>
           </div>
         </div>

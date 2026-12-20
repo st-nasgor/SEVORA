@@ -5,7 +5,7 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs))
 }
 
-export const fmt = (n, d = 2) => Number(n).toFixed(d).replace('.', ',')
+export const fmt = (n, d = 2) => Number(n).toFixed(d)
 
 // Regresi linear sederhana: dipakai untuk menghitung kemiringan dan R² dari data penelitian.
 export function linreg(pts) {

@@ -16,23 +16,23 @@ function Item({ icon: Icon, text, light }) {
 export default function Compare() {
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
-      <MaskLines lines={['Antiseptik alami,', 'tanpa bahan sintetis.']} className="font-display text-4xl font-bold leading-tight" />
+      <MaskLines lines={['A natural antiseptic', 'without synthetic ingredients.']} className="font-display text-4xl font-bold leading-tight" />
       <Skew max={2} className="mt-8 grid gap-4 sm:grid-cols-2">
         <SpotlightCard className="p-6">
-          <h3 className="font-display text-xl font-medium">Sabun antiseptik sintetis</h3>
+          <h3 className="font-display text-xl font-medium">Synthetic antiseptic soap</h3>
           <ul className="mt-4 space-y-3 text-[0.95rem] text-ink/80">
             {compare.synthetic.map((t) => <Item key={t} icon={Minus} text={t} />)}
           </ul>
         </SpotlightCard>
         <div className="rounded-2xl bg-skin p-6 text-paper">
-          <h3 className="font-display text-xl font-medium text-flesh">Sabun ekstrak biji alpukat</h3>
+          <h3 className="font-display text-xl font-medium text-flesh">Avocado seed extract soap</h3>
           <ul className="mt-4 space-y-3 text-[0.95rem]">
             {compare.avocado.map((t) => <Item key={t} icon={Check} text={t} light />)}
           </ul>
         </div>
       </Skew>
       <p className="mt-4 text-xs leading-relaxed text-ink/55">
-        Keamanan jangka panjang pada kulit manusia belum diuji dan menjadi bagian dari penelitian lanjutan.
+        Long-term safety on human skin has not been tested and is part of follow-up research.
       </p>
     </section>
   )
