@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --color-paper: #F2F6EA;
+  --color-ink: #18261C;
+  --color-skin: #1F4D2E;
+  --color-flesh: #CFE66B;
+  --color-seed: #5B3720;
+  --color-mist: #DCE6CC;
+}
+
+html { scroll-behavior: auto; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Accordion (Radix) */
+@keyframes acc-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
+@keyframes acc-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
+.acc-content { overflow: hidden; }
+.acc-content[data-state="open"] { animation: acc-down .3s ease-out; }
+.acc-content[data-state="closed"] { animation: acc-up .3s ease-out; }
+
+/* Gumpalan warna di latar hero */
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(40px, -30px, 0) scale(1.15); }
+}
+.blob { position: absolute; border-radius: 9999px; filter: blur(70px); animation: drift 14s ease-in-out infinite alternate; }
+
+/* Teks garis tepi untuk marquee */
+.outline-text { -webkit-text-stroke: 1.5px var(--color-skin); color: transparent; }
+
+@media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+
+:focus-visible { outline: 2px solid var(--color-skin); outline-offset: 3px; }
