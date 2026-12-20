@@ -18,6 +18,15 @@ import {
 } from '@/data/rab'
 import { navigate } from '@/lib/router'
 
+function BackToHome() {
+  return (
+    <button onClick={() => navigate('/')}
+      className="inline-flex items-center gap-2 text-sm font-medium text-skin/80 transition-opacity hover:opacity-70">
+      <ArrowLeft className="size-4" /> Back to home
+    </button>
+  )
+}
+
 function SectionTitle({ n, children }) {
   return (
     <h2 className="flex items-baseline gap-2.5 font-display text-2xl font-bold leading-tight sm:text-3xl">
@@ -108,10 +117,7 @@ function BasisTable() {
 export default function BudgetPlan() {
   return (
     <main className="mx-auto max-w-3xl px-6 pb-20 pt-[max(1.5rem,env(safe-area-inset-top))]">
-      <button onClick={() => navigate('/')}
-        className="inline-flex items-center gap-2 text-sm font-medium text-skin/80 transition-opacity hover:opacity-70">
-        <ArrowLeft className="size-4" /> Back to home
-      </button>
+      <BackToHome />
 
       <header className="mt-8">
         <p className="text-sm font-medium text-skin/80">Cost estimate (RAB) &amp; product urgency</p>
@@ -209,6 +215,10 @@ export default function BudgetPlan() {
         <BasisTable />
         <p className="mt-3 text-xs leading-relaxed text-ink/55">{basisNote}</p>
       </section>
+
+      <div className="mt-12">
+        <BackToHome />
+      </div>
     </main>
   )
 }
