@@ -24,7 +24,7 @@ const reduceMotion =
 
 export default function App() {
   const route = useRoute()
-  const isPriceDetails = route === '/price-details'
+  const isPriceDetails = route === '/budget-plan'
 
   useEffect(() => {
     document.title = isPriceDetails

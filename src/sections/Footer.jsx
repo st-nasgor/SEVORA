@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto max-w-3xl">
         <MaskLines lines={['Curious what', 'it costs?']} className="font-display text-5xl font-bold leading-tight" />
         <p className="mt-4 max-w-sm text-paper/70">See the full budget breakdown (RAB) for this project.</p>
-        <button onClick={() => navigate('/price-details')}
+        <button onClick={() => navigate('/budget-plan')}
           className="mt-8 inline-flex rounded-full bg-flesh px-7 py-4 font-semibold text-skin transition-transform active:scale-95">
           View the budget plan
         </button>
