@@ -13,7 +13,7 @@ import Evidence from '@/sections/Evidence'
 import Mechanism from '@/sections/Mechanism'
 import Conclusion from '@/sections/Conclusion'
 import Footer from '@/sections/Footer'
-import PriceDetails from '@/pages/PriceDetails'
+import BudgetPlan from '@/pages/BudgetPlan'
 import { useRoute } from '@/lib/router'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -24,14 +24,14 @@ const reduceMotion =
 
 export default function App() {
   const route = useRoute()
-  const isPriceDetails = route === '/budget-plan'
+  const isBudgetPlan = route === '/budget-plan'
 
   useEffect(() => {
-    document.title = isPriceDetails
+    document.title = isBudgetPlan
       ? 'Budget Plan | Avocado Seed Antiseptic Soap'
       : 'Avocado Seed Antiseptic Soap'
     ScrollTrigger.refresh()
-  }, [isPriceDetails])
+  }, [isBudgetPlan])
 
   useEffect(() => {
     if (reduceMotion) {
@@ -71,8 +71,8 @@ export default function App() {
   return (
     <>
       <div id="progress" className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-skin" />
-      {isPriceDetails ? (
-        <PriceDetails />
+      {isBudgetPlan ? (
+        <BudgetPlan />
       ) : (
         <main>
           <Hero />
