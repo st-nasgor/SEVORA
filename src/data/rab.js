@@ -94,9 +94,9 @@ export const urgency = [
 export const basisRows = [
   { input: 'Quantities per bar, unit prices of VCO, NaOH, water', source: 'Supplied by the team' },
   { input: 'Extract Rp0, packaging Rp0', source: 'Team decision (waste utilization, school laboratory)' },
-  { input: 'Utilities and labor Rp6,500 per bar (Rp25,000/hour, 2 hours per 8 bars)', source: 'Assumption, replace with actual data' },
-  { input: 'Fixed cost Rp147,000 per month', source: 'Assumption, replace with actual data' },
-  { input: 'Production of 40 bars per month', source: 'Assumption, replace with actual data' },
+  { input: 'Utilities and labor Rp6,500 per bar (Rp25,000/hour, 2 hours per 8 bars)', source: 'Assumption' },
+  { input: 'Fixed cost Rp147,000 per month', source: 'Assumption' },
+  { input: 'Production of 40 bars per month', source: 'Assumption' },
   { input: 'Profit markup of 30%', source: 'Pricing choice' },
 ]
 
