@@ -1,8 +1,7 @@
 import MaskLines from '@/components/MaskLines'
-import { navigate, useRoute } from '@/lib/router'
+import { navigate } from '@/lib/router'
 
-export default function Footer() {
-  const onBudgetPlan = useRoute() === '/budget-plan'
+export default function Footer({ onBudgetPlan = false }) {
   return (
     <footer className={`bg-ink px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-paper ${onBudgetPlan ? 'pt-12' : 'pt-16'}`}>
       <div className="mx-auto max-w-3xl">

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -24,7 +24,53 @@ const reduceMotion =
 
 export default function App() {
   const route = useRoute()
-  const isBudgetPlan = route === '/budget-plan'
+  const [shownRoute, setShownRoute] = useState(route)
+  const shownRef = useRef(route)
+  const overlayRef = useRef(null)
+  const contentRef = useRef(null)
+  const tlRef = useRef(null)
+  const isBudgetPlan = shownRoute === '/budget-plan'
+
+  // Transisi halaman: tirai hijau menyapu naik, konten ditukar, lalu tirai keluar.
+  useEffect(() => {
+    if (route === shownRef.current) return
+    const target = route
+    const overlay = overlayRef.current
+    const swap = () => {
+      shownRef.current = target
+      setShownRoute(target)
+      if (scroll.lenis) scroll.lenis.scrollTo(0, { immediate: true, force: true })
+      window.scrollTo(0, 0)
+    }
+    if (reduceMotion || !overlay) {
+      swap()
+      return
+    }
+    tlRef.current?.kill()
+    scroll.lenis?.stop()
+    gsap.set(overlay, { display: 'block', yPercent: 100 })
+    const tl = gsap.timeline({
+      onComplete: () => {
+        tlRef.current = null
+        scroll.lenis?.start()
+      },
+    })
+    tlRef.current = tl
+    tl.to(overlay, { yPercent: 0, duration: 0.42, ease: 'power3.inOut' })
+      .add(() => {
+        swap()
+        if (contentRef.current) {
+          gsap.fromTo(contentRef.current, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'opacity' })
+        }
+      })
+      .to(overlay, { yPercent: -100, duration: 0.5, ease: 'power3.inOut' }, '+=0.05')
+      .set(overlay, { display: 'none' })
+  }, [route])
+
+  useEffect(() => () => {
+    tlRef.current?.kill()
+    scroll.lenis?.start()
+  }, [])
 
   useEffect(() => {
     document.title = isBudgetPlan
@@ -71,22 +117,26 @@ export default function App() {
   return (
     <>
       <div id="progress" className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-skin" />
-      {isBudgetPlan ? (
-        <BudgetPlan />
-      ) : (
-        <main>
-          <Hero />
-          <Strip />
-          <Statement />
-          <Stats />
-          <Compare />
-          <Process />
-          <Evidence />
-          <Mechanism />
-          <Conclusion />
-        </main>
-      )}
-      <Footer />
+      <div ref={contentRef}>
+        {isBudgetPlan ? (
+          <BudgetPlan />
+        ) : (
+          <main>
+            <Hero />
+            <Strip />
+            <Statement />
+            <Stats />
+            <Compare />
+            <Process />
+            <Evidence />
+            <Mechanism />
+            <Conclusion />
+          </main>
+        )}
+        <Footer onBudgetPlan={isBudgetPlan} />
+      </div>
+      <div ref={overlayRef} aria-hidden="true" style={{ display: 'none' }}
+        className="fixed inset-0 z-[100] border-t-[6px] border-flesh bg-skin" />
     </>
   )
 }
