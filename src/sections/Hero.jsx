@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const chips = [
   { big: '18.53 mm', small: 'F3 inhibition zone', cls: 'self-start rotate-[-3deg]' },
-  { big: 'Meets SNI', small: 'solid bath soap', cls: 'self-end rotate-[2deg]' },
+  { big: 'Meets SNI', small: 'pH level 9.05-9.42', cls: 'self-end rotate-[2deg]' },
   { big: 'Cold process', small: 'no prolonged heat', cls: 'self-start rotate-[-1deg]' },
 ]
 

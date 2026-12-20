@@ -22,7 +22,7 @@ export const compare = {
 
 export const steps = [
   { title: 'Seed maceration', text: 'We soak avocado seed powder in 70% ethanol at room temperature, then evaporate the filtrate into a thick extract.', chips: ['500 g powder', '2,500 mL 70% ethanol', '2 × 24 hours'] },
-  { title: 'Making the soap', text: 'Mix coconut oil and NaOH solution until trace. Add the extract, then mold and cure the soap.', chips: ['VCO and NaOH', '0 to 7.5% extract', '4-week cure'] },
+  { title: 'Making the soap', text: 'Mix coconut oil and NaOH solution until trace. Add the extract, then mold and cure the soap.', chips: ['VCO and NaOH', '0 to 7.5% extract'] },
   { title: 'Testing physical properties', text: 'We check color, scent, texture, pH, and foam stability, then compare the results with the standard for solid bath soap.', chips: ['Digital pH meter', 'Foam test', 'SNI 3532:2016'] },
   { title: 'Testing antibacterial activity', text: 'We place discs containing each sample on S. aureus cultures. After incubation, we measure the clear zone around each disc with calipers.', chips: ['S. aureus ATCC 25923', '37°C, 24 hours', '3 replicates'] },
 ]
