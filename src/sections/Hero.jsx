@@ -37,7 +37,7 @@ export default function Hero() {
       <div className="blob -right-24 bottom-32 size-80 bg-skin/30 [animation-delay:-6s]" />
 
       <div className="mx-auto flex min-h-svh max-w-3xl flex-col justify-between px-6 pb-10 pt-[max(1.5rem,env(safe-area-inset-top))]">
-        <p data-fade className="text-sm font-medium text-skin/80">ger ger niger</p>
+        <p data-fade className="text-sm font-medium text-skin/80">SMAN 1 Surabaya</p>
 
         <div className="py-10">
           <MaskLines
