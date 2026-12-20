@@ -13,6 +13,8 @@ import Evidence from '@/sections/Evidence'
 import Mechanism from '@/sections/Mechanism'
 import Conclusion from '@/sections/Conclusion'
 import Footer from '@/sections/Footer'
+import PriceDetails from '@/pages/PriceDetails'
+import { useRoute } from '@/lib/router'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,6 +23,16 @@ const reduceMotion =
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function App() {
+  const route = useRoute()
+  const isPriceDetails = route === '/price-details'
+
+  useEffect(() => {
+    document.title = isPriceDetails
+      ? 'Budget Plan | Avocado Seed Antiseptic Soap'
+      : 'Avocado Seed Antiseptic Soap'
+    ScrollTrigger.refresh()
+  }, [isPriceDetails])
+
   useEffect(() => {
     if (reduceMotion) {
       gsap.globalTimeline.timeScale(50) // animasi langsung selesai
@@ -59,17 +71,21 @@ export default function App() {
   return (
     <>
       <div id="progress" className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-skin" />
-      <main>
-        <Hero />
-        <Strip />
-        <Statement />
-        <Stats />
-        <Compare />
-        <Process />
-        <Evidence />
-        <Mechanism />
-        <Conclusion />
-      </main>
+      {isPriceDetails ? (
+        <PriceDetails />
+      ) : (
+        <main>
+          <Hero />
+          <Strip />
+          <Statement />
+          <Stats />
+          <Compare />
+          <Process />
+          <Evidence />
+          <Mechanism />
+          <Conclusion />
+        </main>
+      )}
       <Footer />
     </>
   )
